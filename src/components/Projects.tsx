@@ -1,9 +1,81 @@
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
-import { LuArrowUpRight } from "react-icons/lu";
+import { LuArrowUpRight, LuBookOpen, LuMousePointerClick } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
 import Section, { Reveal } from "./Section";
-import { projects, type Project } from "../data/content";
+import { projects, spotlight, type Project } from "../data/content";
+import pharmacyPc from "../assets/projects/pharmacy/sell-pc.webp";
+import pharmacyPhone from "../assets/projects/pharmacy/sale.webp";
+import pharmacyPhoneAr from "../assets/projects/pharmacy/sell-phone-ar.webp";
+
+function Spotlight() {
+  const { t, i18n } = useTranslation();
+  const key = `projects.items.${spotlight.id}`;
+  const points = t(`${key}.points`, { returnObjects: true }) as string[];
+  const phone = i18n.language === "ar" ? pharmacyPhoneAr : pharmacyPhone;
+
+  return (
+    <article className="card relative grid overflow-hidden lg:grid-cols-[1fr_1.15fr]">
+      <div className="flex flex-col p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-accent-500/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-600 dark:text-accent-300">
+            {t("projects.latest")}
+          </span>
+          <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+            {t(`${key}.status`)}
+          </span>
+        </div>
+        <h3 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{t(`${key}.title`)}</h3>
+        <p className="mt-3 leading-relaxed text-zinc-600 dark:text-zinc-400">{t(`${key}.description`)}</p>
+        <ul className="mt-5 space-y-2.5">
+          {points.map((p) => (
+            <li key={p} className="relative ps-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <span aria-hidden className="absolute start-0 top-[0.7em] h-px w-2.5 bg-accent-500" />
+              {p}
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-6 flex flex-wrap gap-1.5">
+          {spotlight.tags.map((tag) => (
+            <li key={tag} className="chip">{tag}</li>
+          ))}
+        </ul>
+        <div className="mt-auto flex flex-wrap gap-2 pt-7">
+          <a href={spotlight.showcase} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <LuBookOpen className="size-4" />
+            {t("projects.showcase")}
+          </a>
+          <a href={spotlight.prototype} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <LuMousePointerClick className="size-4" />
+            {t("projects.prototype")}
+          </a>
+          <a href={spotlight.repo} target="_blank" rel="noopener noreferrer" className="btn-ghost" aria-label={`${t(`${key}.title`)}: ${t("projects.code")}`}>
+            <SiGithub className="size-4" />
+            {t("projects.code")}
+          </a>
+        </div>
+      </div>
+
+      <div className="bg-grid relative min-h-[280px] overflow-hidden border-t border-zinc-200/80 sm:min-h-[360px] lg:border-t-0 lg:border-s dark:border-white/[0.06]">
+        <div aria-hidden className="absolute -end-16 -top-20 size-80 rounded-full bg-[oklch(0.72_0.12_175)] opacity-30 blur-3xl dark:opacity-20" />
+        <div className="absolute inset-x-0 top-1/2 -translate-y-[58%] ps-6 sm:ps-10">
+          <img
+            src={pharmacyPc}
+            alt={t(`${key}.alt_pc`)}
+            loading="lazy"
+            className="w-[118%] max-w-none rounded-lg border border-zinc-200 shadow-2xl shadow-zinc-900/10 dark:border-white/10 dark:shadow-black/50"
+          />
+          <img
+            src={phone}
+            alt={t(`${key}.alt_phone`)}
+            loading="lazy"
+            className="absolute end-5 top-[45%] w-[24%] min-w-[92px] rounded-[18px] border-4 border-zinc-900 shadow-2xl sm:end-8 dark:border-zinc-700"
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
 
 function ProjectCard({ project, large }: { project: Project; large?: boolean }) {
   const { t } = useTranslation();
@@ -75,6 +147,9 @@ export default function Projects() {
 
   return (
     <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} subtitle={t("projects.subtitle")}>
+      <Reveal className="mb-5">
+        <Spotlight />
+      </Reveal>
       <div className="grid gap-5 md:grid-cols-2">
         {featured.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 0.06}>

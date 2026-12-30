@@ -11,7 +11,6 @@
     "close_menu": "Close menu",
     "home": "Home"
   },
-
   "hero": {
     "role": "Software Developer at Iraq Cell",
     "name": "Mohammed Baqir",
@@ -21,13 +20,25 @@
     "cv": "Download CV",
     "now_title": "Now",
     "now": [
-      { "label": "Working on", "value": "Auth & audit infrastructure for E-Book at Iraq Cell" },
-      { "label": "Building", "value": "ClinicManager IQ: offline-first clinic management" },
-      { "label": "Education", "value": "B.Sc. Software Engineering, University of Babylon (1st in class)" }
+      {
+        "label": "Working on",
+        "value": "Auth & audit infrastructure for E-Book at Iraq Cell"
+      },
+      {
+        "label": "Latest",
+        "value": "Pharmacy Manager: offline point of sale for pharmacies"
+      },
+      {
+        "label": "Building",
+        "value": "ClinicManager IQ: offline-first clinic management"
+      },
+      {
+        "label": "Education",
+        "value": "B.Sc. Software Engineering, University of Babylon (1st in class)"
+      }
     ],
     "photo_alt": "Portrait of Mohammed Baqir"
   },
-
   "experience": {
     "eyebrow": "01",
     "title": "Experience",
@@ -57,7 +68,6 @@
       }
     ]
   },
-
   "projects": {
     "eyebrow": "02",
     "title": "Projects",
@@ -67,6 +77,19 @@
     "in_progress": "In progress",
     "code": "Code",
     "items": {
+      "pharmacy": {
+        "title": "Pharmacy Manager",
+        "status": "Pre-release",
+        "description": "A point-of-sale and stock app for independent pharmacies in Iraq. One Flutter codebase runs on Android and Windows, in Arabic and English, with no internet connection.",
+        "points": [
+          "No sale is lost in a power cut: each sale is written in one transaction and confirmed only once it is on disk, and a test tool kills the app mid-sale to prove it.",
+          "Stock and money change only by adding rows to a ledger, never by overwriting a total.",
+          "The database is encrypted with SQLCipher, and its key can be recovered, so a forgotten PIN doesn't mean lost data. Activation codes are signed in Go and checked offline.",
+          "Searching 20,000 medicines went from over a minute to 18–91 ms, and Arabic receipts are drawn as images so thermal printers print them correctly."
+        ],
+        "alt_pc": "The Pharmacy Manager sales counter on a PC, with common medicines, the cart and the change to return",
+        "alt_phone": "The sales counter on a phone"
+      },
       "clinic": {
         "title": "ClinicManager IQ",
         "description": "An offline-first, multi-tenant system replacing paper scheduling and patient records for private clinics in Iraq. Gap-based appointment engine, database-level conflict detection, and a Flutter app that syncs through a SQLite offline queue so clinics keep working through power and internet outages."
@@ -95,9 +118,11 @@
         "title": "Restaurant Management",
         "description": "Order processing, inventory and customer management for a restaurant."
       }
-    }
+    },
+    "latest": "Latest project",
+    "showcase": "Read the showcase",
+    "prototype": "Try the prototype"
   },
-
   "skills": {
     "eyebrow": "03",
     "title": "Skills",
@@ -110,7 +135,6 @@
       "devops": "Tools & DevOps"
     }
   },
-
   "contact": {
     "eyebrow": "04",
     "title": "Let's build something reliable.",
@@ -122,7 +146,6 @@
     "write": "Send a message",
     "rights": "All rights reserved."
   },
-
   "contact_form": {
     "title": "Send a message",
     "subtitle": "I usually reply within a day or two.",

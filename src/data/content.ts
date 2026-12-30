@@ -31,7 +31,7 @@ export const experienceTags: string[][] = [
 ];
 
 export type ProjectId =
-  | "clinic" | "swiftscout" | "musicbox" | "hr"
+  | "pharmacy" | "clinic" | "swiftscout" | "musicbox" | "hr"
   | "attendance" | "babilog" | "restaurant";
 
 export type Project = {
@@ -80,6 +80,15 @@ export const projects: Project[] = [
     tags: ["Node.js", "Express", "MongoDB", "EJS"],
   },
 ];
+
+/* The latest project, shown large at the top of the Projects section with real screenshots. */
+export const spotlight = {
+  id: "pharmacy" as const,
+  tags: ["Flutter", "Dart", "SQLite", "Drift", "SQLCipher", "Ed25519", "Go", "GitHub Actions"],
+  showcase: "https://mohmmad-ow.github.io/pharmacy-manager/showcase/",
+  prototype: "https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en",
+  repo: "https://github.com/Mohmmad-ow/pharmacy-manager",
+};
 
 export type SkillGroup = {
   key: "backend" | "frontend" | "data" | "mobile" | "devops";

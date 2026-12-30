@@ -25,6 +25,10 @@
         "value": "Auth & audit infrastructure for E-Book at Iraq Cell"
       },
       {
+        "label": "Latest",
+        "value": "Pharmacy Manager: offline point of sale for pharmacies"
+      },
+      {
         "label": "Building",
         "value": "ClinicManager IQ: offline-first clinic management"
       },

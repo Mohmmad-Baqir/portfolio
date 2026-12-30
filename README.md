@@ -17,7 +17,9 @@ npm run lint
 - **Text** (both languages): `src/locales/en/translation.json` and `src/locales/ar/translation.json`
 - **Links, tags, icons, featured projects, skills**: `src/data/content.ts`
 - **Theme tokens** (accent colour, surfaces, fonts): `src/index.css`
-- **CV**: `src/assets/CV/resume.pdf`
+- **CV**: edit `cv/resume.html`, then run `node cv/build.cjs` to regenerate
+  `src/assets/CV/resume.pdf` (needs Playwright with Chromium; it warns if the CV
+  no longer fits on one A4 page). It uses Calibri, or Carlito where Calibri isn't installed.
 
 ## Deployment
 

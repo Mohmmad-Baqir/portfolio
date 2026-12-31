@@ -56,10 +56,6 @@ export const projects: Project[] = [
     tags: ["Go", "Chi", "OpenAPI", "Python", "FastAPI", "Gemini", "Whisper", "Redis", "MySQL", "React"],
   },
   {
-    id: "musicbox", slug: "musicbox", icon: SiGo, hue: 300, featured: true,
-    tags: ["Go", "Gorilla Mux", "Goroutines", "React Native"],
-  },
-  {
     id: "hr", slug: "employee-records", icon: SiWails, hue: 30, featured: true,
     repo: "https://github.com/Mohmmad-ow/backend",
     tags: ["Go", "Ent", "MySQL", "React", "Wails"],
@@ -81,14 +77,39 @@ export const projects: Project[] = [
   },
 ];
 
-/* The latest project, shown large at the top of the Projects section with real screenshots. */
-export const spotlight = {
-  id: "pharmacy" as const,
-  tags: ["Flutter", "Dart", "SQLite", "Drift", "SQLCipher", "Ed25519", "Go", "GitHub Actions"],
-  showcase: "https://mohmmad-ow.github.io/pharmacy-manager/showcase/",
-  prototype: "https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en",
-  repo: "https://github.com/Mohmmad-ow/pharmacy-manager",
+/* Projects shown large at the top of the Projects section, with real screenshots.
+   Text lives in src/locales under projects.items.<id>; link labels under projects.<kind>. */
+export type SpotlightLink = {
+  kind: "showcase" | "prototype" | "case_study" | "code" | "server_code";
+  href: string;
 };
+
+export type Spotlight = {
+  id: "pharmacy" | "musicbox";
+  latest?: boolean;      // adds the "Latest project" badge
+  tags: string[];
+  links: SpotlightLink[]; // the first is drawn as the primary button
+};
+
+export const spotlights: Spotlight[] = [
+  {
+    id: "pharmacy", latest: true,
+    tags: ["Flutter", "Dart", "SQLite", "Drift", "SQLCipher", "Ed25519", "Go", "GitHub Actions"],
+    links: [
+      { kind: "showcase", href: "https://mohmmad-ow.github.io/pharmacy-manager/showcase/" },
+      { kind: "prototype", href: "https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en" },
+      { kind: "code", href: "https://github.com/Mohmmad-ow/pharmacy-manager" },
+    ],
+  },
+  {
+    id: "musicbox",
+    tags: ["Go", "Gorilla Mux", "Spotify API", "yt-dlp", "FFmpeg", "Docker", "React Native", "Expo", "TypeScript", "SQLite"],
+    links: [
+      { kind: "case_study", href: "https://claude.ai/artifact/1GrHpQWCu4T2j5G6CbuvDP" },
+      { kind: "server_code", href: "https://github.com/Mohmmad-ow/MusicBox" },
+    ],
+  },
+];
 
 export type SkillGroup = {
   key: "backend" | "frontend" | "data" | "mobile" | "devops";

@@ -100,7 +100,17 @@
       },
       "musicbox": {
         "title": "MusicBox",
-        "description": "A concurrent Go API for downloading and managing music from Spotify and YouTube, handling 100+ simultaneous requests with goroutine-based workers, plus a React Native app with offline playlist caching."
+        "status": "Server + Android app",
+        "description": "A self-hosted music server in Go and the Android player that goes with it. Paste a Spotify or YouTube link on your phone: the server finds the songs, tags them and sends them back, ready to play offline.",
+        "points": [
+          "Behaves like a real music app: a native Android media session gives notification, lock-screen and headphone controls, and the native player holds the whole queue, so songs keep changing while the app sleeps.",
+          "The Go server runs downloads as background jobs with progress and cancel, and matches Spotify songs to YouTube recordings by length, title and artist, reporting a failure rather than saving the wrong one.",
+          "Long downloads survive a lost connection and a phone restart: the app keeps their progress in SQLite and picks up where it stopped.",
+          "Hardened API: exact host checks on links, files confined to their own session, request limits and clean-up after 24 hours, with 42 automated tests across server and app."
+        ],
+        "alt_library": "The MusicBox library with search, recently played and the song list",
+        "alt_player": "The full-screen player",
+        "alt_download": "A playlist downloading, four of eight songs saved"
       },
       "hr": {
         "title": "Employee Records System",
@@ -121,7 +131,9 @@
     },
     "latest": "Latest project",
     "showcase": "Read the showcase",
-    "prototype": "Try the prototype"
+    "prototype": "Try the prototype",
+    "case_study": "Read the case study",
+    "server_code": "Server code"
   },
   "skills": {
     "eyebrow": "03",

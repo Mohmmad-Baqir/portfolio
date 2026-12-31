@@ -1,31 +1,102 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import { LuArrowUpRight, LuBookOpen, LuMousePointerClick } from "react-icons/lu";
 import { SiGithub } from "react-icons/si";
+import type { IconType } from "react-icons";
 import Section, { Reveal } from "./Section";
-import { projects, spotlight, type Project } from "../data/content";
+import { projects, spotlights, type Project, type Spotlight, type SpotlightLink } from "../data/content";
 import pharmacyPc from "../assets/projects/pharmacy/sell-pc.webp";
 import pharmacyPhone from "../assets/projects/pharmacy/sale.webp";
 import pharmacyPhoneAr from "../assets/projects/pharmacy/sell-phone-ar.webp";
+import musicLibrary from "../assets/projects/musicbox/library.webp";
+import musicPlayer from "../assets/projects/musicbox/player.webp";
+import musicDownload from "../assets/projects/musicbox/download.webp";
 
-function Spotlight() {
+const linkIcons: Record<SpotlightLink["kind"], IconType> = {
+  showcase: LuBookOpen,
+  case_study: LuBookOpen,
+  prototype: LuMousePointerClick,
+  code: SiGithub,
+  server_code: SiGithub,
+};
+
+const phoneFrame = "rounded-[18px] border-4 border-zinc-900 shadow-2xl dark:border-zinc-700";
+
+function PharmacyMedia() {
   const { t, i18n } = useTranslation();
-  const key = `projects.items.${spotlight.id}`;
-  const points = t(`${key}.points`, { returnObjects: true }) as string[];
   const phone = i18n.language === "ar" ? pharmacyPhoneAr : pharmacyPhone;
+  return (
+    <>
+      <div aria-hidden className="absolute -end-16 -top-20 size-80 rounded-full bg-[oklch(0.72_0.12_175)] opacity-30 blur-3xl dark:opacity-20" />
+      <div className="absolute inset-x-0 top-1/2 -translate-y-[58%] ps-6 sm:ps-10">
+        <img
+          src={pharmacyPc}
+          alt={t("projects.items.pharmacy.alt_pc")}
+          loading="lazy"
+          className="w-[118%] max-w-none rounded-lg border border-zinc-200 shadow-2xl shadow-zinc-900/10 dark:border-white/10 dark:shadow-black/50"
+        />
+        <img
+          src={phone}
+          alt={t("projects.items.pharmacy.alt_phone")}
+          loading="lazy"
+          className={clsx("absolute end-5 top-[45%] w-[24%] min-w-[92px]", phoneFrame)}
+        />
+      </div>
+    </>
+  );
+}
+
+function MusicBoxMedia() {
+  const { t } = useTranslation();
+  const key = "projects.items.musicbox";
+  return (
+    <>
+      <div aria-hidden className="absolute -start-16 -top-20 size-80 rounded-full bg-[oklch(0.7_0.17_320)] opacity-30 blur-3xl dark:opacity-25" />
+      <div aria-hidden className="absolute -end-10 -bottom-24 size-72 rounded-full bg-[oklch(0.78_0.13_45)] opacity-25 blur-3xl dark:opacity-15" />
+      {/* Screenshots are of an English interface, so keep their order fixed in RTL too. */}
+      <div dir="ltr" className="absolute inset-0 flex items-center justify-center gap-0 px-6 py-8">
+        <img src={musicLibrary} alt={t(`${key}.alt_library`)} loading="lazy" className={clsx("relative mt-16 w-[30%] max-w-[190px] -me-5 -rotate-3", phoneFrame)} />
+        <img src={musicPlayer} alt={t(`${key}.alt_player`)} loading="lazy" className={clsx("relative z-10 w-[34%] max-w-[215px]", phoneFrame)} />
+        <img src={musicDownload} alt={t(`${key}.alt_download`)} loading="lazy" className={clsx("relative mt-24 w-[30%] max-w-[190px] -ms-5 rotate-3", phoneFrame)} />
+      </div>
+    </>
+  );
+}
+
+const media: Record<Spotlight["id"], () => ReactNode> = {
+  pharmacy: PharmacyMedia,
+  musicbox: MusicBoxMedia,
+};
+
+function SpotlightCard({ spotlight, flip }: { spotlight: Spotlight; flip?: boolean }) {
+  const { t } = useTranslation();
+  const key = `projects.items.${spotlight.id}`;
+  const title = t(`${key}.title`);
+  const points = t(`${key}.points`, { returnObjects: true }) as string[];
+  const Media = media[spotlight.id];
 
   return (
-    <article className="card relative grid overflow-hidden lg:grid-cols-[1fr_1.15fr]">
-      <div className="flex flex-col p-6 sm:p-8">
+    <article className={clsx("card relative grid overflow-hidden", flip ? "lg:grid-cols-[1.15fr_1fr]" : "lg:grid-cols-[1fr_1.15fr]")}>
+      <div className={clsx("flex flex-col p-6 sm:p-8", flip && "lg:order-2")}>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-accent-500/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-600 dark:text-accent-300">
-            {t("projects.latest")}
-          </span>
-          <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+          {spotlight.latest && (
+            <span className="rounded-full bg-accent-500/10 px-2.5 py-0.5 text-[11px] font-medium text-accent-600 dark:text-accent-300">
+              {t("projects.latest")}
+            </span>
+          )}
+          <span
+            className={clsx(
+              "rounded-full px-2.5 py-0.5 text-[11px] font-medium",
+              spotlight.latest
+                ? "bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                : "bg-zinc-500/10 text-zinc-600 dark:text-zinc-300",
+            )}
+          >
             {t(`${key}.status`)}
           </span>
         </div>
-        <h3 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{t(`${key}.title`)}</h3>
+        <h3 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h3>
         <p className="mt-3 leading-relaxed text-zinc-600 dark:text-zinc-400">{t(`${key}.description`)}</p>
         <ul className="mt-5 space-y-2.5">
           {points.map((p) => (
@@ -41,37 +112,33 @@ function Spotlight() {
           ))}
         </ul>
         <div className="mt-auto flex flex-wrap gap-2 pt-7">
-          <a href={spotlight.showcase} target="_blank" rel="noopener noreferrer" className="btn-primary">
-            <LuBookOpen className="size-4" />
-            {t("projects.showcase")}
-          </a>
-          <a href={spotlight.prototype} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-            <LuMousePointerClick className="size-4" />
-            {t("projects.prototype")}
-          </a>
-          <a href={spotlight.repo} target="_blank" rel="noopener noreferrer" className="btn-ghost" aria-label={`${t(`${key}.title`)}: ${t("projects.code")}`}>
-            <SiGithub className="size-4" />
-            {t("projects.code")}
-          </a>
+          {spotlight.links.map((link, i) => {
+            const Icon = linkIcons[link.kind];
+            const label = t(`projects.${link.kind}`);
+            return (
+              <a
+                key={link.kind}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={i === 0 ? "btn-primary" : "btn-ghost"}
+                aria-label={`${title}: ${label}`}
+              >
+                <Icon className="size-4" />
+                {label}
+              </a>
+            );
+          })}
         </div>
       </div>
 
-      <div className="bg-grid relative min-h-[280px] overflow-hidden border-t border-zinc-200/80 sm:min-h-[360px] lg:border-t-0 lg:border-s dark:border-white/[0.06]">
-        <div aria-hidden className="absolute -end-16 -top-20 size-80 rounded-full bg-[oklch(0.72_0.12_175)] opacity-30 blur-3xl dark:opacity-20" />
-        <div className="absolute inset-x-0 top-1/2 -translate-y-[58%] ps-6 sm:ps-10">
-          <img
-            src={pharmacyPc}
-            alt={t(`${key}.alt_pc`)}
-            loading="lazy"
-            className="w-[118%] max-w-none rounded-lg border border-zinc-200 shadow-2xl shadow-zinc-900/10 dark:border-white/10 dark:shadow-black/50"
-          />
-          <img
-            src={phone}
-            alt={t(`${key}.alt_phone`)}
-            loading="lazy"
-            className="absolute end-5 top-[45%] w-[24%] min-w-[92px] rounded-[18px] border-4 border-zinc-900 shadow-2xl sm:end-8 dark:border-zinc-700"
-          />
-        </div>
+      <div
+        className={clsx(
+          "bg-grid relative min-h-[300px] overflow-hidden border-t border-zinc-200/80 sm:min-h-[380px] lg:border-t-0 dark:border-white/[0.06]",
+          flip ? "lg:order-1 lg:border-e" : "lg:border-s",
+        )}
+      >
+        <Media />
       </div>
     </article>
   );
@@ -147,10 +214,14 @@ export default function Projects() {
 
   return (
     <Section id="projects" eyebrow={t("projects.eyebrow")} title={t("projects.title")} subtitle={t("projects.subtitle")}>
-      <Reveal className="mb-5">
-        <Spotlight />
-      </Reveal>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="mb-5 grid gap-5">
+        {spotlights.map((sp, i) => (
+          <Reveal key={sp.id}>
+            <SpotlightCard spotlight={sp} flip={i % 2 === 1} />
+          </Reveal>
+        ))}
+      </div>
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {featured.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 0.06}>
             <ProjectCard project={p} large />

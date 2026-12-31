@@ -24,4 +24,4 @@ npm run lint
 ## Deployment
 
 Pushes to `master` are built and published to GitHub Pages by
-`.github/workflows/deploy-pages.yml`, at https://mohmmad-ow.github.io/portfolio/.
+`.github/workflows/deploy-pages.yml`, at https://mohmmad-baqir.github.io/portfolio/.

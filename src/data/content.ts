@@ -14,7 +14,7 @@ import { LuLinkedin } from "react-icons/lu";
 export const profile = {
   email: "mohmmadbaqiro31@gmail.com",
   phones: ["+964 776 586 5436", "+964 782 204 7103"],
-  github: "https://github.com/Mohmmad-ow",
+  github: "https://github.com/Mohmmad-Baqir",
 };
 
 export const socials: { label: string; href: string; icon: IconType }[] = [
@@ -52,27 +52,27 @@ export const projects: Project[] = [
   },
   {
     id: "swiftscout", slug: "swiftscout", icon: SiGo, hue: 150, featured: true,
-    repo: "https://github.com/Mohmmad-ow/SwiftScout",
+    repo: "https://github.com/Mohmmad-Baqir/SwiftScout",
     tags: ["Go", "Chi", "OpenAPI", "Python", "FastAPI", "Gemini", "Whisper", "Redis", "MySQL", "React"],
   },
   {
     id: "hr", slug: "employee-records", icon: SiWails, hue: 30, featured: true,
-    repo: "https://github.com/Mohmmad-ow/backend",
+    repo: "https://github.com/Mohmmad-Baqir/backend",
     tags: ["Go", "Ent", "MySQL", "React", "Wails"],
   },
   {
     id: "attendance", slug: "feir-attendance", icon: SiPython, hue: 260,
-    repo: "https://github.com/Mohmmad-ow/FEIR_API",
+    repo: "https://github.com/Mohmmad-Baqir/FEIR_API",
     tags: ["Python", "FastAPI", "OpenCV", "DeepFace", "React", "Electron"],
   },
   {
     id: "babilog", slug: "babilog", icon: SiReact, hue: 220,
-    repo: "https://github.com/Mohmmad-ow/uni_blog",
+    repo: "https://github.com/Mohmmad-Baqir/uni_blog",
     tags: ["React", "Node.js", "Express", "MySQL", "Firebase"],
   },
   {
     id: "restaurant", slug: "restaurant", icon: SiNodedotjs, hue: 120,
-    repo: "https://github.com/Mohmmad-ow/resturant_prj",
+    repo: "https://github.com/Mohmmad-Baqir/resturant_prj",
     tags: ["Node.js", "Express", "MongoDB", "EJS"],
   },
 ];
@@ -96,9 +96,9 @@ export const spotlights: Spotlight[] = [
     id: "pharmacy", latest: true,
     tags: ["Flutter", "Dart", "SQLite", "Drift", "SQLCipher", "Ed25519", "Go", "GitHub Actions"],
     links: [
-      { kind: "showcase", href: "https://mohmmad-ow.github.io/pharmacy-manager/showcase/" },
-      { kind: "prototype", href: "https://mohmmad-ow.github.io/pharmacy-manager/prototype/?lang=en" },
-      { kind: "code", href: "https://github.com/Mohmmad-ow/pharmacy-manager" },
+      { kind: "showcase", href: "https://mohmmad-baqir.github.io/pharmacy-manager/showcase/" },
+      { kind: "prototype", href: "https://mohmmad-baqir.github.io/pharmacy-manager/prototype/?lang=en" },
+      { kind: "code", href: "https://github.com/Mohmmad-Baqir/pharmacy-manager" },
     ],
   },
   {
@@ -106,7 +106,7 @@ export const spotlights: Spotlight[] = [
     tags: ["Go", "Gorilla Mux", "Spotify API", "yt-dlp", "FFmpeg", "Docker", "React Native", "Expo", "TypeScript", "SQLite"],
     links: [
       { kind: "case_study", href: "https://claude.ai/artifact/1GrHpQWCu4T2j5G6CbuvDP" },
-      { kind: "server_code", href: "https://github.com/Mohmmad-ow/MusicBox" },
+      { kind: "server_code", href: "https://github.com/Mohmmad-Baqir/MusicBox" },
     ],
   },
 ];
